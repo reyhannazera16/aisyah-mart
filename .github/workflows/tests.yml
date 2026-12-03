@@ -44,6 +44,8 @@ jobs:
       - run: npm run build
       - run: composer install --no-interaction --prefer-dist --optimize-autoloader
       - run: cp .env.example .env && php artisan key:generate
+      - name: Database uji restore backup
+        run: mysql -h127.0.0.1 -uroot -e 'CREATE DATABASE IF NOT EXISTS mart_bms_test_restore_test'
       - name: Tests
         run: |
           set -o pipefail
