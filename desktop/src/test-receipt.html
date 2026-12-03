@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Tes printer</title>
+  <style>
+    @page { margin: 0; }
+    body { font-family: 'Courier New', monospace; font-size: 11px; margin: 0; color: #000; background: #fff; }
+    .w { width: 72mm; padding: 3mm 2mm; margin: 0 auto; }
+    .c { text-align: center; } hr { border: 0; border-top: 1px dashed #000; }
+    .b { font-weight: bold; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="w" id="w">
+    <div class="c b">MART KASIR</div>
+    <div class="c">Tes printer struk</div>
+    <hr>
+    <div>Jika teks ini terbaca jelas dan</div>
+    <div>tidak terpotong, printer siap.</div>
+    <hr>
+    <div class="c" id="when"></div>
+  </div>
+  <script src="test-receipt.js"></script>
+</body>
+</html>

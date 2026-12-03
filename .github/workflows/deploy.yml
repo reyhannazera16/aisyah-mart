@@ -1,0 +1,31 @@
+name: deploy
+
+# Setiap push ke main: server toko (self-hosted runner) mengambil versi terbaru.
+# update.sh hanya bekerja bila memang ada commit baru.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Bangun ulang walaupun tidak ada perubahan'
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-server
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    timeout-minutes: 30
+    steps:
+      - name: Update Aisyah Mart di server
+        run: |
+          if [ ! -x /usr/local/bin/aisyah-mart-update ]; then
+            echo "::error::Server belum dipasang. Jalankan sekali di server: curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/main/setup.sh | sudo bash"
+            exit 1
+          fi
+          if [ "$(id -u)" = 0 ]; then RUN=""; else RUN="sudo -n"; fi
+          $RUN /usr/local/bin/aisyah-mart-update ${{ inputs.force && '--force' || '' }}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Tidak terhubung — Aisyah Mart</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="center">
+  <main class="card narrow">
+    <div class="icon warn">!</div>
+    <h1>Tidak terhubung ke server</h1>
+    <p class="muted">Kasir membutuhkan koneksi ke server untuk menyimpan transaksi, stok, dan harga. Periksa internet/Wi-Fi, lalu coba lagi.</p>
+    <p class="small muted" id="detail"></p>
+    <p class="small" id="countdown"></p>
+    <div class="row">
+      <button id="settings" class="ghost">Pengaturan perangkat</button>
+      <button id="retry">Coba lagi</button>
+    </div>
+  </main>
+  <script src="offline.js"></script>
+</body>
+</html>

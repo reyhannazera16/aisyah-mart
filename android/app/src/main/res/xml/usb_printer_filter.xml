@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Printer USB (kelas 7) yang dicolok lewat OTG membuka Aisyah Mart & meminta izin otomatis -->
+<resources>
+    <usb-device class="7" />
+    <usb-device vendor-id="1046" />
+    <usb-device vendor-id="1155" />
+    <usb-device vendor-id="1208" />
+    <usb-device vendor-id="1305" />
+    <usb-device vendor-id="4070" />
+    <usb-device vendor-id="5455" />
+    <usb-device vendor-id="8137" />
+    <usb-device vendor-id="10473" />
+    <usb-device vendor-id="6790" />
+    <usb-device vendor-id="26728" />
+</resources>

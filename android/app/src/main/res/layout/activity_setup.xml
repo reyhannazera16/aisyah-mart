@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:maxWidth="640dp"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pengaturan perangkat"
+            android:textColor="@color/text"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/intro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Alamat server, printer struk, dan laci kas untuk perangkat ini."
+            android:textColor="@color/muted"
+            android:textSize="14sp" />
+
+        <!-- Server -->
+        <LinearLayout style="@style/Card">
+
+            <TextView style="@style/SectionTitle" android:text="Server Aisyah Mart" />
+
+            <TextView style="@style/Label" android:text="Alamat server" />
+
+            <EditText
+                android:id="@+id/serverUrl"
+                style="@style/Input"
+                android:hint="http://192.168.1.10:8000"
+                android:imeOptions="actionDone"
+                android:inputType="textUri" />
+
+            <TextView
+                style="@style/Help"
+                android:text="Alamat yang sama dengan yang dibuka di browser komputer toko. Untuk akses lewat internet sebaiknya memakai https." />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/testConn"
+                    style="@style/ButtonOutline"
+                    android:text="Tes koneksi" />
+
+                <TextView
+                    android:id="@+id/connMsg"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Printer -->
+        <LinearLayout style="@style/Card">
+
+            <TextView style="@style/SectionTitle" android:text="Printer struk" />
+
+            <RadioGroup
+                android:id="@+id/printMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/modeBluetooth"
+                    style="@style/Choice"
+                    android:text="Printer thermal Bluetooth (langsung cetak, tanpa dialog)" />
+
+                <RadioButton
+                    android:id="@+id/modeUsb"
+                    style="@style/Choice"
+                    android:text="Printer thermal USB (kabel OTG, langsung cetak)" />
+
+                <RadioButton
+                    android:id="@+id/modeSystem"
+                    style="@style/Choice"
+                    android:text="Dialog cetak Android (printer Wi-Fi / layanan cetak)" />
+            </RadioGroup>
+
+            <LinearLayout
+                android:id="@+id/btBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/Label" android:text="Printer Bluetooth" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Belum dipilih"
+                        android:textColor="@color/text"
+                        android:textSize="15sp" />
+
+                    <Button
+                        android:id="@+id/pickPrinter"
+                        style="@style/ButtonOutline"
+                        android:text="Pilih printer" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Help"
+                    android:text="Pasangkan (pair) printer dulu di Pengaturan Bluetooth Android, lalu pilih di sini." />
+
+                <TextView style="@style/Label" android:text="Lebar kertas" />
+
+                <RadioGroup
+                    android:id="@+id/paper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/paper58"
+                        style="@style/Choice"
+                        android:layout_width="wrap_content"
+                        android:layout_marginEnd="24dp"
+                        android:text="58 mm" />
+
+                    <RadioButton
+                        android:id="@+id/paper80"
+                        style="@style/Choice"
+                        android:layout_width="wrap_content"
+                        android:text="80 mm" />
+                </RadioGroup>
+
+                <CheckBox
+                    android:id="@+id/autoCut"
+                    style="@style/Choice"
+                    android:text="Potong kertas otomatis (printer dengan pemotong)" />
+
+                <CheckBox
+                    android:id="@+id/drawerEnabled"
+                    style="@style/Choice"
+                    android:text="Laci kas tersambung ke printer" />
+
+                <CheckBox
+                    android:id="@+id/drawerOnCash"
+                    style="@style/Choice"
+                    android:text="Buka laci otomatis saat pembayaran tunai" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/testPrint"
+                    style="@style/ButtonOutline"
+                    android:text="Tes cetak" />
+
+                <TextView
+                    android:id="@+id/printMsg"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Lainnya -->
+        <LinearLayout style="@style/Card">
+
+            <TextView style="@style/SectionTitle" android:text="Tampilan" />
+
+            <CheckBox
+                android:id="@+id/autoDisplay"
+                style="@style/Choice"
+                android:text="Layar pelanggan otomatis bila ada layar kedua (mesin kasir dua layar / HDMI)" />
+
+            <CheckBox
+                android:id="@+id/keepAwake"
+                style="@style/Choice"
+                android:text="Layar tetap menyala saat aplikasi kasir terbuka" />
+
+            <CheckBox
+                android:id="@+id/fullscreen"
+                style="@style/Choice"
+                android:text="Layar penuh (sembunyikan bilah status &amp; navigasi)" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/save"
+            style="@style/ButtonPrimary"
+            android:layout_width="match_parent"
+            android:layout_marginTop="20dp"
+            android:text="Simpan &amp; buka kasir" />
+
+        <TextView
+            android:id="@+id/version"
+            style="@style/Help"
+            android:layout_marginTop="16dp"
+            android:gravity="center" />
+    </LinearLayout>
+</ScrollView>

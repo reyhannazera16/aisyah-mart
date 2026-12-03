@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Kunci tanda tangan rilis (android/keystore.properties + file .jks) ??? JANGAN hilang: update aplikasi wajib memakai kunci yang sama.
+def keystoreProps = new Properties()
+def keystoreFile = rootProject.file('keystore.properties')
+if (keystoreFile.exists()) keystoreFile.withInputStream { keystoreProps.load(it) }
+
+android {
+    namespace 'id.aisyahmart.kasir'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'id.aisyahmart.kasir'
+        minSdk 24
+        targetSdk 35
+        // CI rilis mengisi -PappVersionCode / -PappVersionName dari tag Git (v1.5.0)
+        versionCode((project.findProperty('appVersionCode') ?: '5') as Integer)
+        versionName(project.findProperty('appVersionName') ?: '1.5.0')
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile.exists()) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig keystoreFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            outputFileName = "AisyahMart-Kasir-${variant.versionName}-${variant.buildType.name}.apk"
+        }
+    }
+}
+
+dependencies {
+    // pembaca barcode untuk scan kamera native (tanpa layanan Google)
+    implementation 'com.google.zxing:core:3.5.3'
+}

@@ -1,0 +1,59 @@
+{
+  "name": "mart-kasir",
+  "productName": "Aisyah Mart",
+  "version": "1.5.0",
+  "description": "Aplikasi kasir desktop Aisyah Mart — terhubung ke server Aisyah Mart (cetak struk langsung, laci kas, layar penuh).",
+  "main": "src/main.js",
+  "author": "Aisyah Mart",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/setup-preload.js && node --check src/config.js && node --check src/devices.js",
+    "dist": "electron-builder --win nsis msi",
+    "dist:dir": "electron-builder --win dir",
+    "dist:exe": "electron-builder --win nsis",
+    "dist:msi": "electron-builder --win msi"
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "id.mart.kasir",
+    "productName": "Aisyah Mart",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "msi"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Aisyah Mart",
+      "artifactName": "Aisyah Mart Setup ${version}.${ext}"
+    },
+    "msi": {
+      "oneClick": false,
+      "perMachine": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aisyah Mart",
+      "runAfterFinish": true,
+      "upgradeCode": "B6F3D0A4-2C1E-4E8B-9A57-6D2F1C3E8A41",
+      "artifactName": "Aisyah Mart ${version}.${ext}"
+    }
+  }
+}

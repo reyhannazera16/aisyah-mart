@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Pengaturan perangkat — Aisyah Mart</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <main class="card" style="border:0;border-radius:0;min-height:100vh">
+    <h1 id="title">Pengaturan perangkat</h1>
+    <p class="muted" id="intro">Pengaturan ini hanya untuk komputer kasir ini. Data toko, harga, dan transaksi tetap di server.</p>
+
+    <h2>Server</h2>
+    <label for="serverUrl">Alamat server Aisyah Mart</label>
+    <div class="inline">
+      <input id="serverUrl" type="url" placeholder="https://kasir.tokoanda.com" autocomplete="off">
+      <button id="testConn" class="ghost" type="button">Tes koneksi</button>
+    </div>
+    <div class="hint">Alamat yang sama dengan yang dibuka di browser. Di internet wajib https://.</div>
+    <div id="connMsg" class="msg"></div>
+
+    <h2>Printer struk</h2>
+    <label for="printerName">Printer</label>
+    <select id="printerName"></select>
+    <div class="grid2">
+      <div>
+        <label for="paper">Lebar kertas</label>
+        <select id="paper"><option value="80mm">80 mm</option><option value="58mm">58 mm</option></select>
+      </div>
+      <div>
+        <label for="copies">Jumlah salinan</label>
+        <input id="copies" type="number" min="1" max="5">
+      </div>
+    </div>
+    <label class="check"><input id="silentPrint" type="checkbox"> <span>Cetak langsung tanpa dialog printer<span class="hint" style="display:block">Matikan bila ingin memilih printer setiap kali cetak.</span></span></label>
+    <button id="testPrint" class="ghost" type="button">Simpan & cetak tes</button>
+    <div id="printMsg" class="msg"></div>
+
+    <h2>Laci kas</h2>
+    <label class="check"><input id="drawerEnabled" type="checkbox"> <span>Laci kas tersambung ke printer (kabel RJ11)</span></label>
+    <label for="drawerPrinter">Printer yang tersambung ke laci</label>
+    <select id="drawerPrinter"></select>
+    <label class="check"><input id="drawerOnCash" type="checkbox"> <span>Buka laci otomatis saat pembayaran tunai</span></label>
+    <button id="testDrawer" class="ghost" type="button">Simpan & buka laci</button>
+    <div id="drawerMsg" class="msg"></div>
+
+    <h2>Scanner barcode</h2>
+    <p class="small muted" style="margin-top:0">Scanner USB / wireless / Bluetooth mode keyboard langsung terbaca tanpa pengaturan. Untuk scanner lain:</p>
+    <label class="check"><input id="scannerSerial" type="checkbox"> <span>Scanner serial / COM (RS-232, USB virtual COM, Bluetooth SPP)</span></label>
+    <div class="grid2">
+      <div>
+        <label for="serialPort">Port</label>
+        <div class="inline"><select id="serialPort"><option value="">Semua port yang dicolok</option></select><button id="findPorts" class="ghost" type="button">Cari</button></div>
+      </div>
+      <div>
+        <label for="baudRate">Kecepatan (baud)</label>
+        <select id="baudRate"><option>1200</option><option>2400</option><option>4800</option><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option>115200</option></select>
+      </div>
+    </div>
+    <label class="check"><input id="scannerHid" type="checkbox"> <span>Scanner USB HID POS (mode "HID POS", bukan keyboard)</span></label>
+    <div class="hint">Kamera (webcam) bisa dipakai lewat tombol "Kamera" di layar kasir.</div>
+
+    <h2>Layar pelanggan</h2>
+    <label for="customerDisplay">Tampilkan layar pelanggan</label>
+    <select id="customerDisplay">
+      <option value="auto">Otomatis — muncul sendiri bila monitor kedua dicolok</option>
+      <option value="on">Selalu (tanpa monitor kedua: jendela biasa)</option>
+      <option value="off">Tidak</option>
+    </select>
+    <div class="hint">Layar pelanggan menampilkan daftar belanja, total, kembalian, dan QRIS untuk dipindai pembeli.</div>
+    <label for="displayId">Monitor untuk layar pelanggan</label>
+    <select id="displayId"></select>
+
+    <h2>Tampilan</h2>
+    <label for="theme">Tema</label>
+    <select id="theme"><option value="light">Terang</option><option value="dark">Gelap</option><option value="system">Ikuti Windows</option></select>
+    <label class="check"><input id="fullscreen" type="checkbox"> <span>Layar penuh (F11 untuk keluar/masuk)</span></label>
+    <label class="check"><input id="startWithWindows" type="checkbox"> <span>Buka otomatis saat Windows menyala</span></label>
+    <label for="zoom">Ukuran tampilan</label>
+    <select id="zoom">
+      <option value="0.8">80%</option><option value="0.9">90%</option><option value="1">100%</option><option value="1.1">110%</option><option value="1.25">125%</option><option value="1.5">150%</option>
+    </select>
+
+    <p class="small muted" style="margin-top:16px">Pintasan: <b>Ctrl+Shift+S</b> pengaturan ini · <b>F11</b> layar penuh · <b>F5</b> muat ulang. Versi <span id="version"></span>.</p>
+
+    <footer>
+      <div id="saveMsg" class="msg"></div>
+      <div class="row">
+        <button id="cancel" class="ghost" type="button">Tutup</button>
+        <button id="save" type="button">Simpan</button>
+      </div>
+    </footer>
+  </main>
+  <script src="setup.js"></script>
+</body>
+</html>
