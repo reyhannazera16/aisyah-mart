@@ -44,4 +44,12 @@ jobs:
       - run: npm run build
       - run: composer install --no-interaction --prefer-dist --optimize-autoloader
       - run: cp .env.example .env && php artisan key:generate
-      - run: php artisan test
+      - name: Tests
+        run: |
+          set -o pipefail
+          if ! php artisan test --colors=never 2>&1 | tee test-output.txt; then
+            # ringkasan kegagalan sebagai anotasi (terlihat tanpa login di halaman Actions)
+            msg=$(grep -E "FAILED|FAIL |⨯|Failed asserting|Exception|Error:|SQLSTATE|at tests/" test-output.txt | head -40 | awk '{printf "%s%%0A", $0}')
+            echo "::error title=Tes gagal::${msg}"
+            exit 1
+          fi
