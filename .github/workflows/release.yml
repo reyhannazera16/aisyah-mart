@@ -32,6 +32,18 @@ jobs:
           v="${VERSION#v}"
           echo "version=$v" >> "$GITHUB_OUTPUT"
           echo "tag=v$v" >> "$GITHUB_OUTPUT"
+      - name: Buat halaman rilis
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.v.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Aisyah Mart ${{ steps.v.outputs.version }}
+          generate_release_notes: true
+          body: |
+            ## Unduhan
+            - **Kasir Android** — `AisyahMart-Kasir-${{ steps.v.outputs.version }}.apk` (pasang di HP/tablet kasir)
+            - **Kasir Windows** — `Aisyah.Mart.Setup.${{ steps.v.outputs.version }}.exe` (installer biasa) atau `Aisyah.Mart.${{ steps.v.outputs.version }}.msi` (banyak komputer / pemasangan senyap: `msiexec /i "Aisyah.Mart.${{ steps.v.outputs.version }}.msi" /qn`)
+            - **Server** — diperbarui otomatis lewat GitHub Actions; image Docker ada di tab *Packages* (`ghcr.io/${{ github.repository }}:${{ steps.v.outputs.version }}`).
 
   android:
     needs: meta
@@ -69,10 +81,11 @@ jobs:
       - name: Hapus kunci dari runner
         if: always()
         run: rm -f android/release.jks android/keystore.properties
-      - uses: actions/upload-artifact@v4
+      - name: Unggah APK ke rilis
+        uses: softprops/action-gh-release@v2
         with:
-          name: android
-          path: out/*.apk
+          tag_name: ${{ needs.meta.outputs.tag }}
+          files: out/*.apk
 
   windows:
     needs: meta
@@ -93,10 +106,11 @@ jobs:
         run: npx electron-builder --win nsis msi --x64 --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-      - uses: actions/upload-artifact@v4
+      - name: Unggah installer ke rilis
+        uses: softprops/action-gh-release@v2
         with:
-          name: windows
-          path: |
+          tag_name: ${{ needs.meta.outputs.tag }}
+          files: |
             desktop/dist/*.exe
             desktop/dist/*.msi
 
@@ -128,28 +142,3 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  publish:
-    needs: [meta, android, windows, server-image]
-    if: ${{ always() && needs.meta.result == 'success' && (needs.android.result == 'success' || needs.windows.result == 'success') }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v5
-        with:
-          path: files
-          merge-multiple: true
-      - run: ls -la files
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ needs.meta.outputs.tag }}
-          target_commitish: ${{ github.sha }}
-          name: Aisyah Mart ${{ needs.meta.outputs.version }}
-          files: files/*
-          fail_on_unmatched_files: false
-          body: |
-            ## Unduhan
-            - **Kasir Android** — `AisyahMart-Kasir-${{ needs.meta.outputs.version }}.apk` (pasang di HP/tablet kasir)
-            - **Kasir Windows** — `Aisyah Mart Setup ${{ needs.meta.outputs.version }}.exe` (installer biasa) atau `Aisyah Mart ${{ needs.meta.outputs.version }}.msi` (untuk banyak komputer / pemasangan senyap: `msiexec /i "Aisyah Mart ${{ needs.meta.outputs.version }}.msi" /qn`)
-            - **Server** — otomatis diperbarui lewat GitHub Actions; image Docker juga tersedia di tab *Packages*.
-
-            ${{ needs.android.result != 'success' && '> ⚠️ APK belum ada di rilis ini: isi secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD lalu jalankan ulang workflow.' || '' }}
-          generate_release_notes: true
