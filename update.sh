@@ -39,7 +39,7 @@ detect_ip() {
 }
 IP=$(detect_ip)
 WANT_URL=$([[ -n ${DOMAIN:-} ]] && echo "https://$DOMAIN" || echo "http://$IP:$PORT")
-CUR_URL=$(grep -E '^APP_URL=' .env | cut -d= -f2-)
+CUR_URL=$({ grep -E '^APP_URL=' .env || true; } | head -1 | cut -d= -f2-)
 URL_CHANGED=0
 if [[ $CUR_URL != "$WANT_URL" ]]; then
     sed -i -E "s|^APP_URL=.*|APP_URL=$WANT_URL|" .env

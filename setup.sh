@@ -76,7 +76,7 @@ set_env() { # set_env KEY VALUE  (ganti atau tambahkan di .env)
         echo "$k=$v" >>"$f"
     fi
 }
-get_env() { grep -E "^$1=" "$APP_DIR/.env" 2>/dev/null | head -1 | cut -d= -f2- | sed -E 's/^"(.*)"$/\1/'; }
+get_env() { { grep -E "^$1=" "$APP_DIR/.env" 2>/dev/null || true; } | head -1 | cut -d= -f2- | sed -E 's/^"(.*)"$/\1/'; }
 
 # ─────────────────────────────────────────────────────────────── paket sistem
 c_step "Memasang paket sistem (PHP $PHP_V, Nginx, MariaDB, Node.js 22, Composer)"
