@@ -8,8 +8,8 @@
 #      sudo bash setup.sh
 #
 #  Pilihan (opsional, lewat variabel lingkungan):
-#      DOMAIN=kasir.tokoanda.com   alamat Cloudflare Tunnel (APP_URL jadi https://DOMAIN)
-#      PORT=8080                   port yang diinginkan (bila terpakai, dicari port kosong berikutnya)
+#      DOMAIN=aisyahamart.skynest.my.id   alamat Cloudflare Tunnel (APP_URL jadi https://DOMAIN)
+#      PORT=8080                          port yang diinginkan (bila terpakai, dicari port kosong berikutnya)
 #      APP_DIR=/var/www/aisyah-mart
 #      BRANCH=main
 #      RUNNER_USER=github-runner   user GitHub Actions runner (otomatis dideteksi bila kosong)
@@ -25,7 +25,7 @@ REPO_URL="${REPO_URL:-https://github.com/reyhannazera16/aisyah-mart.git}"
 BRANCH="${BRANCH:-main}"
 APP_DIR="${APP_DIR:-/var/www/aisyah-mart}"
 PORT_WANTED="${PORT:-8080}"
-DOMAIN="${DOMAIN:-}"
+DOMAIN="${DOMAIN:-aisyahamart.skynest.my.id}"
 ADMIN_EMAIL="${ADMIN_EMAIL:-admin@aisyahmart.id}"
 PHP_V=8.3
 CONF=/etc/aisyah-mart.conf
@@ -50,7 +50,7 @@ if [[ -f $CONF ]]; then
     . "$CONF"
     PORT_WANTED="${PORT:-$PORT_WANTED}"
 fi
-DOMAIN="${DOMAIN:-}"
+DOMAIN="${DOMAIN:-aisyahamart.skynest.my.id}"
 
 as_app() { sudo -u "$APP_USER" -H env HOME="$APP_HOME" COMPOSER_HOME="$APP_HOME/.composer" npm_config_cache="$APP_HOME/.npm" "$@"; }
 rand() { tr -dc 'A-Za-z0-9' </dev/urandom | head -c "${1:-24}"; }
@@ -308,11 +308,13 @@ if curl -fsS -o /dev/null "http://127.0.0.1:$PORT/up"; then c_ok "Aplikasi menja
 cat <<DONE
 
 $(printf '\033[1;32m')══════════════════════════ AISYAH MART SIAP ══════════════════════════$(printf '\033[0m')
+  IP Server               : $IP
+  Port Aplikasi           : $PORT
   Alamat di jaringan toko : http://$IP:$PORT
-  Cloudflare Tunnel       : arahkan service ke  http://$IP:$PORT   (atau http://localhost:$PORT
-                            bila cloudflared berjalan di server ini)
+$(if [[ -n $DOMAIN ]]; then echo "  Domain Cloudflare Tunnel: https://$DOMAIN"; fi)
+  Target CF Tunnel        : http://127.0.0.1:$PORT   (atau http://$IP:$PORT jika cloudflared di server lain)
 $(if [[ -n $ADMIN_PASS ]]; then echo "  Akun admin              : lihat  sudo cat $CRED"; fi)
   Update                  : otomatis lewat GitHub Actions setiap push ke '$BRANCH',
                             atau manual:  sudo aisyah-mart-update
-  Pasang domain tunnel    : sudo DOMAIN=kasir.tokoanda.com bash $APP_DIR/setup.sh
+  Ubah domain tunnel      : sudo DOMAIN=domainbaru.com bash $APP_DIR/setup.sh
 DONE
