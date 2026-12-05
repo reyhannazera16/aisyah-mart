@@ -53,7 +53,7 @@ fi
 DOMAIN="${DOMAIN:-aisyahamart.skynest.my.id}"
 
 as_app() { sudo -u "$APP_USER" -H env HOME="$APP_HOME" COMPOSER_HOME="$APP_HOME/.composer" npm_config_cache="$APP_HOME/.npm" "$@"; }
-rand() { tr -dc 'A-Za-z0-9' </dev/urandom | head -c "${1:-24}"; }
+rand() { php -r 'echo substr(str_replace(["+","/","="],"",base64_encode(random_bytes(64))),0,(int)($argv[1]??24));' "${1:-24}"; }
 
 detect_ip() {
     local ip
@@ -76,7 +76,7 @@ set_env() { # set_env KEY VALUE  (ganti atau tambahkan di .env)
         echo "$k=$v" >>"$f"
     fi
 }
-get_env() { { grep -E "^$1=" "$APP_DIR/.env" 2>/dev/null || true; } | head -1 | cut -d= -f2- | sed -E 's/^"(.*)"$/\1/'; }
+get_env() { { grep -m1 -E "^$1=" "$APP_DIR/.env" 2>/dev/null || true; } | cut -d= -f2- | sed -E 's/^"(.*)"$/\1/'; }
 
 # ─────────────────────────────────────────────────────────────── paket sistem
 c_step "Memasang paket sistem (PHP $PHP_V, Nginx, MariaDB, Node.js 22, Composer)"
@@ -261,10 +261,10 @@ c_step "Menyiapkan update otomatis"
 install -m 755 -o root -g root "$APP_DIR/update.sh" /usr/local/bin/aisyah-mart-update
 RUNNER_USER="${RUNNER_USER:-}"
 if [[ -z $RUNNER_USER ]]; then
-    RUNNER_USER=$(ps -eo user:32,args | awk '/Runner\.(Listener|Worker)/ && !/awk/ {print $1; exit}')
+    RUNNER_USER=$(ps -eo user:32,args | awk '!f && /Runner\.(Listener|Worker)/ && !/awk/ {f=1; print $1}')
 fi
 if [[ -z $RUNNER_USER ]]; then
-    svc=$(systemctl list-units --type=service --all --no-legend 'actions.runner.*' 2>/dev/null | awk '{print $1; exit}')
+    svc=$(systemctl list-units --type=service --all --no-legend 'actions.runner.*' 2>/dev/null | awk 'NR==1 {print $1}')
     [[ -n $svc ]] && RUNNER_USER=$(systemctl show -p User --value "$svc")
 fi
 if [[ -n $RUNNER_USER && $RUNNER_USER != root ]]; then
